@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jalal Faraji | Power systems and demand-side flexibility</title>
-<meta name="description" content="Jalal Faraji is a PhD researcher at University College Cork. He studies what happens on the electricity grid when many homes and buildings change their demand at the same time.">
+<meta name="description" content="Jalal Faraji is a PhD researcher at University College Cork. He uses nonlinear dynamics and measured data to study how predictable electricity demand is after many homes and buildings change it at once.">
 <link rel="canonical" href="https://jalalfaraji.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Jalal Faraji, PhD researcher in power systems">
-<meta property="og:description" content="Demand response rebound, synchronised battery charging and net-load forecasting, studied with measured data from homes and buildings.">
+<meta property="og:description" content="Nonlinear dynamics of demand response rebound, synchronised battery charging and net-load forecasting, studied with measured data from homes and buildings.">
 <meta property="og:url" content="https://jalalfaraji.github.io/">
 <meta name="theme-color" content="#F8CB12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F8CB12'/%3E%3Cpath d='M2 24h8l4-17 5 14 3-4h8' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Jalal Faraji","url":"https://jalalfaraji.github.io/","email":"mailto:jalal.faraji@ucc.ie","jobTitle":"PhD Researcher in Electrical Engineering","affiliation":[{"@type":"CollegeOrUniversity","name":"University College Cork"},{"@type":"ResearchOrganization","name":"MaREI"}],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Shahid Beheshti University"},{"@type":"CollegeOrUniversity","name":"Bu-Ali Sina University"}],"knowsAbout":["Demand response","Demand-side flexibility","Smart grids","Net-load forecasting","Battery storage"],"sameAs":["https://www.linkedin.com/in/jalal-faraji","https://scholar.google.com/citations?user=xF0SwTIAAAAJ","https://www.marei.ie/people/jalal-faraji/","https://github.com/JalalFaraji"]}
+{"@context":"https://schema.org","@type":"Person","name":"Jalal Faraji","url":"https://jalalfaraji.github.io/","email":"mailto:jalal.faraji@ucc.ie","jobTitle":"PhD Researcher in Electrical Engineering","affiliation":[{"@type":"CollegeOrUniversity","name":"University College Cork"},{"@type":"ResearchOrganization","name":"MaREI"}],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Shahid Beheshti University"},{"@type":"CollegeOrUniversity","name":"Bu-Ali Sina University"}],"knowsAbout":["Demand response","Nonlinear dynamics","Lyapunov exponents","Demand-side flexibility","Smart grids","Net-load forecasting","Battery storage"],"sameAs":["https://www.linkedin.com/in/jalal-faraji","https://scholar.google.com/citations?user=xF0SwTIAAAAJ","https://www.marei.ie/people/jalal-faraji/","https://github.com/JalalFaraji"]}
 </script>
 <style>
 :root{
@@ -61,7 +61,7 @@ ul{padding:0;list-style:none}
 /* chart */
 .demo{margin-top:clamp(1.5rem,2.5vw,2rem)}
 .controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 3rem;align-items:end}
-.controls h2{font-size:1.25rem;font-weight:700}
+.controls h2,.controls h4{color:#000;line-height:1.2;font-size:1.25rem;font-weight:700}
 .controls p{max-width:58ch;margin-top:.25rem}
 .controls label{display:block;font-weight:600;margin-top:.9rem}
 .slide{display:flex;align-items:center;gap:1rem;max-width:36rem}
@@ -73,8 +73,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 input[type=range]::-moz-range-thumb{width:22px;height:22px;background:var(--white);border:3px solid var(--black);border-radius:50%}
 .read{text-align:right;font-variant-numeric:tabular-nums}
 .read output{display:block;font-size:clamp(2.6rem,6vw,4.4rem);font-weight:800;font-stretch:72%;line-height:1}
-#chart{display:block;width:100%;height:clamp(230px,30vw,360px);margin-top:-1.5rem}
-#chart text{font-family:inherit;font-size:14px;fill:#000}
+.chart{display:block;width:100%;height:clamp(230px,30vw,360px);margin-top:.5rem}
+.chart text{font-family:inherit;font-size:14px;fill:#000}
 .note{background:var(--black);color:#fff;padding-block:.8rem;font-size:.95rem}
 
 /* sections */
@@ -90,6 +90,14 @@ h3{font-size:1.25rem;font-weight:700}
 .topic{padding-bottom:1.9rem}
 .topic+.topic{border-top:1px solid var(--rule);padding-top:1.9rem;margin-top:0}
 .topic p{margin-top:.55rem}
+.lead h3{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;font-stretch:85%}
+.lead p{font-size:1.125rem;margin-top:.8rem}
+.lead .data{margin-block:1.3rem}
+.panel{background:var(--yellow);color:#000;margin-top:1.4rem;padding-top:1.3rem}
+.panel .controls{padding-inline:1.3rem}
+.panel .read output{font-size:clamp(2.2rem,4vw,3.2rem)}
+.panel .chart{height:clamp(200px,24vw,270px);margin-top:.25rem}
+.body .cap{font-size:.95rem;color:var(--quiet);margin-top:.6rem}
 .data{width:100%;border-collapse:collapse;margin-top:.8rem}
 .data th,.data td{text-align:left;vertical-align:top;padding:.7rem 1.25rem .7rem 0;border-top:1px solid var(--rule)}
 .data th{color:#000;font-weight:600;width:14rem}
@@ -131,13 +139,13 @@ footer{background:#000;color:#fff;padding-block:1.1rem;font-size:.95rem}
 @media(max-width:44rem){
   .bar .home{display:none}.bar ul{margin-left:0;gap:1.3rem}
   .lede,.controls{grid-template-columns:minmax(0,1fr)}
-  .read{text-align:left;display:flex;align-items:baseline;gap:.6rem}#chart{margin-top:.5rem}
+  .read{text-align:left;display:flex;align-items:baseline;gap:.6rem}.hero .chart{margin-top:.5rem}
   .job{grid-template-columns:minmax(0,1fr)}
   .pub{grid-template-columns:minmax(0,1fr)}
   .data th{width:9rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.bar,.demo,.note,.pub button{display:none}.hero,.contact{background:#fff}.side{position:static}section.s>.wrap{padding-block:1rem;grid-template-columns:minmax(0,1fr)}.job,.pub{break-inside:avoid}}
+@media print{.bar,.demo,.note,.hero .chart,.panel,.cap,.pub button{display:none}.hero,.contact{background:#fff}.side{position:static}section.s>.wrap{padding-block:1rem;grid-template-columns:minmax(0,1fr)}.job,.pub{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -163,7 +171,7 @@ footer{background:#000;color:#fff;padding-block:1.1rem;font-size:.95rem}
       <h1>Jalal Faraji</h1>
       <div class="photo"><img src="data:image/jpeg;base64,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" alt="Portrait of Jalal Faraji" width="240" height="240"></div>
       <div class="lede">
-        <p class="big">I study what happens on the electricity grid when many homes and buildings change their demand at the same time.</p>
+        <p class="big">I study how predictable electricity demand is after many homes and buildings change it at once.</p>
         <div>
           <p>Final-year PhD researcher in electrical engineering at University College Cork, with the MaREI Centre and the ERBE Centre for Doctoral Training. Supervised by Dr Barry P. Hayes.</p>
           <p class="links">
@@ -179,43 +187,68 @@ footer{background:#000;color:#fff;padding-block:1.1rem;font-size:.95rem}
     <div class="demo">
       <div class="controls">
         <div>
-          <h2>When cheap electricity starts, everyone charges</h2>
-          <p>Nineteen homes each have a battery, and the night rate opens at 23:00. Move the slider to spread out their start times.</p>
-          <label for="spread">Start times spread over <span id="spreadText">0 hours</span></label>
-          <div class="slide"><span>Together</span><input id="spread" type="range" min="0" max="5.5" step="0.25" value="0"><span>Spread out</span></div>
+          <h2>Two almost identical starts, two different futures</h2>
+          <p>In a chaotic system, a tiny difference grows until a forecast stops being useful. The Largest Lyapunov Exponent (LLE) measures how fast. Make the starting difference smaller and see how little extra time you gain.</p>
+          <label for="gap">Difference at the start: <span id="gapText">1 in 10,000</span></label>
+          <div class="slide"><span>Larger</span><input id="gap" type="range" min="2" max="7" step="1" value="4"><span>Smaller</span></div>
         </div>
-        <div class="read"><output id="peak" for="spread">–</output>highest demand</div>
+        <div class="read"><output id="horizon" for="gap">–</output>time units before they part</div>
       </div>
     </div>
   </div>
-  <svg id="chart" role="img" aria-label="Demand of 19 homes from 17:00 to 09:00, with and without battery charging"></svg>
-  <div class="note"><div class="wrap">A simple teaching model, not trial data: 19 batteries of 10 kWh, each charging at 3.3 kW, on top of an invented household demand curve.</div></div>
+  <svg id="chaos" class="chart" role="img" aria-label="Two curves that start almost together, follow the same path, then separate"></svg>
+  <div class="note"><div class="wrap">This is the Lorenz system, a textbook example of chaos, not building data. My research applies the same measure to demand recorded after demand response events.</div></div>
 </header>
 
 <section class="s" id="research"><div class="wrap">
   <div class="side"><h2>Research</h2><p>Thesis: On-demand grid energy services from buildings aggregated at the neighbourhood and energy community level.</p></div>
   <div class="body">
+    <article class="topic lead">
+      <h3>Chaos in demand response rebound</h3>
+      <p>Demand response asks buildings to use less electricity for a short time. When it ends, heating and cooling systems restart together and demand can jump above its normal level. This is the rebound. Two events that look alike at the start can end very differently, and standard linear models do not explain why.</p>
+      <p>This is the core of my PhD. My paper in IEEE Transactions on Smart Grid treats the rebound as a nonlinear dynamical system. It rebuilds the hidden state of each event from the measured power, estimates its Largest Lyapunov Exponent, and tests the result against surrogate data. Each event then gets a fingerprint of three numbers:</p>
+      <table class="data">
+        <tr><th scope="row">Largest Lyapunov Exponent (LLE)</th><td>How fast two nearly identical demand paths move apart. It sets the prediction horizon: how many hours ahead a forecast can still be trusted.</td></tr>
+        <tr><th scope="row">Rebound Overshoot Ratio (ROR)</th><td>How far demand rises above its level before the event.</td></tr>
+        <tr><th scope="row">Chaos Candidacy Score (CCS)</th><td>The overshoot combined with how long demand takes to reach its peak.</td></tr>
+      </table>
+      <p>Across 90 events in commercial buildings, the paper reports positive exponents throughout and prediction horizons of about 14 to 19 hours. For a grid operator, that means planning for each event separately instead of using one average rebound.</p>
+      <p><a href="https://doi.org/10.1109/TSG.2026.3768296">Read the paper in IEEE Transactions on Smart Grid</a></p>
+    </article>
     <article class="topic">
-      <h3>Rebound after demand response</h3>
-      <p>When a demand response event ends, heating and cooling systems restart together and demand can jump. The size of that jump varies a lot from one event to the next. My paper in IEEE Transactions on Smart Grid uses tools from nonlinear dynamics to describe each event and proposes a risk measure for it.</p>
+      <h3>Testing what is really there</h3>
+      <p>Rebound is always measured against an estimate of what demand would have been, so the method can create part of the effect. Two papers in preparation examine this. One asks how much rebound comes from the baseline itself. The other tests whether signs of multifractality and long memory belong to the event, or also appear in periods with no event at all.</p>
     </article>
     <article class="topic">
       <h3>Home batteries that charge at the same time</h3>
       <p>A night tariff gives every battery the same reason to start charging at the same moment. Using data from the StoreNet trial in Dingle, Co. Kerry, I look at how a network operator can be warned of the resulting peaks, and whether a simple rule inside each home can avoid them without machine learning or central control.</p>
+      <div class="panel">
+        <div class="controls">
+          <div>
+            <h4>When cheap electricity starts, everyone charges</h4>
+            <p>Nineteen homes each have a battery, and the night rate opens at 23:00.</p>
+            <label for="spread">Start times spread over <span id="spreadText">0 hours</span></label>
+            <div class="slide"><span>Together</span><input id="spread" type="range" min="0" max="5.5" step="0.25" value="0"><span>Spread out</span></div>
+          </div>
+          <div class="read"><output id="peak" for="spread">–</output>highest demand</div>
+        </div>
+        <svg id="chart" class="chart" role="img" aria-label="Demand of 19 homes from 17:00 to 09:00, with and without battery charging"></svg>
+      </div>
+      <p class="cap">A simple teaching model, not trial data: 19 batteries of 10 kWh, each charging at 3.3 kW, on top of an invented household demand curve.</p>
     </article>
     <article class="topic">
       <h3>Net-load forecasting for communities</h3>
       <p>Net load is demand minus local solar generation. I built a deep learning model (CNN and BiLSTM) that forecasts it for a community and reports how uncertain the forecast is, with extra attention to the peaks. It was presented at UPEC 2025.</p>
     </article>
     <article class="topic">
-      <h3>Measuring rebound properly</h3>
-      <p>Rebound is always measured against an estimate of what demand would have been. Two papers in preparation ask how much of the reported effect comes from the method itself, using event-free periods and surrogate data as controls.</p>
+      <h3>AI models of household appliances</h3>
+      <p>A review of how artificial intelligence is used to model the energy use of household appliances, now under review at Energy Reports.</p>
     </article>
     <h3>Data I work with</h3>
     <table class="data">
+      <tr><th scope="row">SHIFDR</th><td>Demand response experiments in commercial buildings in Michigan</td></tr>
       <tr><th scope="row">StoreNet</th><td>Home batteries in Dingle, Co. Kerry, Ireland</td></tr>
       <tr><th scope="row">Pecan Street Dataport</th><td>Household electricity use in Austin, Texas</td></tr>
-      <tr><th scope="row">SHIFDR</th><td>Demand response experiments in commercial buildings in Michigan</td></tr>
     </table>
     <article class="topic" style="padding-top:1.6rem;padding-bottom:0">
       <h3>Earlier work</h3>
@@ -286,7 +319,8 @@ footer{background:#000;color:#fff;padding-block:1.1rem;font-size:.95rem}
   <div class="body">
     <article class="job"><div class="when">Jul 2023 – present</div><div>
       <h3>PhD Researcher</h3><p class="where">University College Cork and MaREI, Ireland</p>
-      <ul><li>Study demand response rebound and synchronised battery charging with measured data from homes and commercial buildings</li>
+      <ul><li>Use nonlinear dynamics to study demand response rebound in commercial and residential buildings</li>
+      <li>Study synchronised charging of home batteries and how operators can be warned of it</li>
       <li>Build Python workflows for smart-meter data, from cleaning to forecasting and statistical testing</li>
       <li>Support undergraduate and postgraduate teaching</li></ul></div></article>
     <article class="job"><div class="when">2016 – 2021</div><div>
@@ -367,7 +401,37 @@ footer{background:#000;color:#fff;padding-block:1.1rem;font-size:.95rem}
 <footer><div class="wrap">Jalal Faraji. Last updated December 2026.</div></footer>
 
 <script>
-/* Hero chart: 19 homes, 10 kWh batteries charging at 3.3 kW from 23:00. Teaching model only. */
+/* Hero chart: two Lorenz trajectories, fourth-order Runge-Kutta. A textbook example, not building data. */
+(function(){
+  const svg=document.getElementById('chaos'),range=document.getElementById('gap'),
+        out=document.getElementById('horizon'),txt=document.getElementById('gapText');
+  const DT=.01,END=24,SPAN=45,PART=10;           /* SPAN: size of the signal's range. PART: separation that counts as apart. */
+  const f=([x,y,z])=>[10*(y-x),x*(28-z)-y,x*y-8/3*z];
+  const add=(a,b,k)=>a.map((v,i)=>v+b[i]*k);
+  function step(p){const a=f(p),b=f(add(p,a,DT/2)),c=f(add(p,b,DT/2)),d=f(add(p,c,DT));
+    return p.map((v,i)=>v+DT/6*(a[i]+2*b[i]+2*c[i]+d[i]))}
+  let start=[1,1,1];for(let i=0;i<2500;i++)start=step(start);
+  function draw(){
+    const k=+range.value,W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+    let p=start,q=[start[0]+SPAN*10**-k,start[1],start[2]],A=[],B=[],part=null;
+    for(let i=0;i<=END/DT;i++){A.push(p[2]);B.push(q[2]);
+      if(part===null&&Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])>PART)part=i*DT;p=step(p);q=step(q)}
+    const x=i=>i*DT/END*W,y=v=>H-12-(v/50)*(H-40);
+    const pts=(a,o)=>a.map((v,i)=>x(o?a.length-1-i:i).toFixed(1)+' '+y(v).toFixed(1)).join('L');
+    const px=part===null?W:part/END*W,left=px>W-190;
+    svg.innerHTML='<path d="M'+pts(A)+'L'+pts([...B].reverse(),1)+'Z" fill="#000"/>'+
+      '<path d="M'+pts(A)+'" fill="none" stroke="#000" stroke-width="5" stroke-linejoin="round"/>'+
+      '<path d="M'+pts(B)+'" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>'+
+      '<path d="M'+px+' 0V'+H+'" stroke="#000" stroke-width="2" stroke-dasharray="2 5"/>'+
+      '<text x="'+(px+(left?-8:8))+'" y="15" text-anchor="'+(left?'end':'start')+'" style="font-weight:600">The two paths part here</text>';
+    out.textContent=part===null?'over '+END:part.toFixed(1);
+    txt.textContent='1 in '+(10**k).toLocaleString('en');
+    range.setAttribute('aria-valuetext',txt.textContent+', paths part after '+out.textContent+' time units');
+  }
+  range.addEventListener('input',draw);addEventListener('resize',draw);draw();
+})();
+
+/* Battery chart: 19 homes, 10 kWh batteries charging at 3.3 kW from 23:00. Teaching model only. */
 (function(){
   const svg=document.getElementById('chart'),range=document.getElementById('spread'),
         out=document.getElementById('peak'),txt=document.getElementById('spreadText');
@@ -392,9 +456,9 @@ footer{background:#000;color:#fff;padding-block:1.1rem;font-size:.95rem}
           '<path d="'+line(vals)+'" fill="none" stroke="#000" stroke-width="2.5"/>';
     const every=W<700?4:2;
     for(let t=18;t<T1;t+=every)s+='<text x="'+x(t)+'" y="'+(H-9)+'" text-anchor="middle">'+String(t%24).padStart(2,'0')+':00</text>';
-    s+='<text x="'+x(18.9)+'" y="'+(y(8))+'" text-anchor="middle">Household use</text>';
+    s+='<text x="'+Math.max(52,x(18.9))+'" y="'+(y(8))+'" text-anchor="middle">Household use</text>';
     const mid=23+(spread+HOURS)/2;
-    s+='<text x="'+x(mid)+'" y="'+y(base(mid)+7)+'" text-anchor="middle" style="fill:#fff">Batteries charging</text>';
+    s+='<text x="'+x(mid)+'" y="'+y(base(mid)+7)+'" text-anchor="middle" style="fill:#fff">'+(W<700?'Batteries':'Batteries charging')+'</text>';
     svg.innerHTML=s;
     out.textContent=Math.round(peak)+' kW';
     txt.textContent=spread===1?'1 hour':spread+' hours';
