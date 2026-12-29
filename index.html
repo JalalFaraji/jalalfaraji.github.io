@@ -42,7 +42,7 @@ ul{padding:0;list-style:none}
 .bar .wrap{display:flex;gap:2rem;align-items:center;min-height:3.5rem}
 .bar a{text-decoration:none;color:var(--black)}
 .bar .home{font-weight:700;white-space:nowrap}
-.bar ul{display:flex;gap:1.5rem;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.bar ul{display:flex;gap:1.35rem;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .bar ul::-webkit-scrollbar{display:none}
 .bar li a{display:block;padding:.9rem 0 .75rem;border-bottom:4px solid transparent;white-space:nowrap;font-size:1rem}
 .bar li a:hover,.bar li a[aria-current]{border-color:var(--black)}
@@ -153,6 +153,20 @@ h3{font-size:1.25rem;font-weight:700}
 .pub.book{grid-template-columns:7rem minmax(0,1fr);gap:0 1.5rem}
 .book img{display:block;width:100%;height:auto}
 .book [dir=rtl]{text-align:left;font-family:Tahoma,Arial,sans-serif}
+.go{margin-top:.9rem}
+.go a{display:inline-block;background:#000;color:#fff;text-decoration:none;font-weight:600;padding:.7rem 1.1rem}
+.go a:hover{background:#fff;color:#000;outline:2px solid #000}
+.help .big{font-size:clamp(1.25rem,2.1vw,1.55rem);line-height:1.35;font-weight:500;color:#000;max-width:44ch}
+.org{padding-top:1.6rem}
+.org>h3{display:inline-block;background:var(--yellow);font-size:1.5rem;font-weight:800;font-stretch:85%;padding:.3rem .7rem}
+.fit{border-top:2px solid #000;padding:1.3rem 0 1.7rem}
+.fit+.fit{border-top:1px solid var(--rule)}
+.fit h4{font-size:1.25rem;font-weight:700;color:#000;line-height:1.2}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem 1.75rem;margin-top:.8rem}
+.cols h5{font-size:1rem;font-weight:600;color:var(--quiet)}
+.cols p{font-size:1rem;line-height:1.5;margin-top:.15rem}
+.cols div:last-child p{color:#000;font-weight:550}
+.fit .act{margin-top:.8rem;font-size:1rem}
 .job.edu{grid-template-columns:10.5rem minmax(0,1fr) 15rem}
 .edu figure{margin:.3rem 0 0}
 .edu img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
@@ -176,6 +190,7 @@ footer{background:#000;color:#fff;padding-block:1.1rem;font-size:.95rem}
   .bar .home{display:none}.bar ul{margin-left:0;gap:1.3rem}
   .lede,.controls{grid-template-columns:minmax(0,1fr)}
   .read{text-align:left;display:flex;align-items:baseline;gap:.6rem}.hero .chart{margin-top:.5rem}
+  .cols{grid-template-columns:minmax(0,1fr)}
   .job,.job.edu{grid-template-columns:minmax(0,1fr)}.edu figure{margin-top:.8rem}
   .pub{grid-template-columns:minmax(0,1fr)}.pub.book{grid-template-columns:5.5rem minmax(0,1fr);gap:0 1rem}
   .data th{width:9rem}
@@ -191,12 +206,13 @@ footer{background:#000;color:#fff;padding-block:1.1rem;font-size:.95rem}
 <nav class="bar" aria-label="Main"><div class="wrap">
   <a class="home" href="#top">Jalal Faraji</a>
   <ul>
+    <li><a href="#help">How I can help</a></li>
+    <li><a href="#skills">Skills</a></li>
     <li><a href="#research">Research</a></li>
     <li><a href="#publications">Publications</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#education">Education</a></li>
     <li><a href="#teaching">Teaching</a></li>
-    <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </div></nav>
@@ -211,6 +227,7 @@ footer{background:#000;color:#fff;padding-block:1.1rem;font-size:.95rem}
         <p class="big">I study how predictable electricity demand is after many homes and buildings change it at once.</p>
         <div>
           <p>PhD researcher in electrical engineering at University College Cork, with the MaREI Centre and the ERBE Centre for Doctoral Training.</p>
+          <p class="go"><a href="#help">How I can help ESB Networks and EirGrid</a></p>
           <p class="links">
             <a href="mailto:jalal.faraji@ucc.ie">Email</a>
             <a href="https://www.linkedin.com/in/jalal-faraji">LinkedIn</a>
@@ -236,6 +253,38 @@ footer{background:#000;color:#fff;padding-block:1.1rem;font-size:.95rem}
   <svg id="chaos" class="chart" role="img" aria-label="Two curves that start almost together, follow the same path, then separate"></svg>
   <div class="note"><div class="wrap">This is the Lorenz system, a textbook example of chaos, not building data. My research applies the same measure to demand recorded after demand response events.</div></div>
 </header>
+
+<section class="s help" id="help"><div class="wrap">
+  <div class="side"><h2>How I can help</h2><p>Where my work meets the published plans of ESB Networks and EirGrid.</p><p><a href="mailto:jalal.faraji@ucc.ie?subject=Your%20work%20on%20demand%20flexibility">Email me about this</a></p></div>
+  <div class="body">
+    <p class="big">Ireland needs homes and businesses to use electricity more flexibly. I help answer three questions that follow: what will demand do next, did the flexibility really happen, and does it create a new peak?</p>
+    <div class="org"><h3>ESB Networks</h3>
+<article class="fit"><h4>Measuring flexibility fairly</h4><div class="cols"><div><h5>The plan</h5><p>ESB Networks is buying demand flexibility and running customer schemes such as Beat the Peak. Each needs a baseline: an estimate of what customers would have used anyway.</p></div><div><h5>What I have done</h5><p>I tested standard baselines on customers who were never asked to change anything, and on days with no event. That shows how much of a result is baseline error.</p></div><div><h5>What I could deliver</h5><p>A baseline check to run before a scheme is paid for or scaled up, with a clear pass or fail and advice on which baseline suits which customers.</p></div></div><p class="act"><button data-open="phantom" aria-haspopup="dialog">Summary: baselines</button><button data-open="audit" aria-haspopup="dialog">Summary: checks</button></p></article>
+<article class="fit"><h4>New tariffs without new peaks</h4><div class="cols"><div><h5>The plan</h5><p>Time-of-use and dynamic tariffs are now available to homes with smart meters, while electric vehicles, heat pumps and batteries are growing.</p></div><div><h5>What I have done</h5><p>Using measured data from home batteries in Dingle, I studied how a cheap night rate makes them charge together, and tested a simple charging limit inside each home.</p></div><div><h5>What I could deliver</h5><p>A screening tool that shows where a tariff could create a local peak, and a test of simple charging rules before a trial starts.</p></div></div><p class="act"><button data-open="cired2027" aria-haspopup="dialog">Summary: early warning</button><button data-open="battery" aria-haspopup="dialog">Summary: charging rule</button></p></article>
+<article class="fit"><h4>Seeing the low-voltage network</h4><div class="cols"><div><h5>The plan</h5><p>ESB Networks is adding monitors on the low-voltage network and making more use of smart-meter data.</p></div><div><h5>What I have done</h5><p>I built Python workflows that clean smart-meter data and forecast community demand, with a range around each forecast.</p></div><div><h5>What I could deliver</h5><p>Peak forecasts for a group of homes or a feeder, with an honest range, ready for planners and operators to use.</p></div></div><p class="act"><button data-open="upec2025" aria-haspopup="dialog">Summary: forecasting</button></p></article>
+    </div>
+    <div class="org"><h3>EirGrid</h3>
+<article class="fit"><h4>What demand does after an event</h4><div class="cols"><div><h5>The plan</h5><p>EirGrid’s roadmap to 2035 relies on more demand flexibility, and notes that policies, systems and forecasts may have to change to use it.</p></div><div><h5>What I have done</h5><p>I analysed how demand in commercial buildings rebounds after demand response, and showed that similar events can end very differently.</p></div><div><h5>What I could deliver</h5><p>A risk rating for each event that shows how large and how late the rebound could be, to help decide when and how to release demand.</p></div></div><p class="act"><button data-open="tsg2026" aria-haspopup="dialog">Summary: rebound</button></p></article>
+<article class="fit"><h4>Planning for fast changes</h4><div class="cols"><div><h5>The plan</h5><p>EirGrid holds a ramping margin to cover fast changes and forecast errors over the next hours.</p></div><div><h5>What I have done</h5><p>My net-load forecasts give a range as well as a single value, and pay special attention to peaks.</p></div><div><h5>What I could deliver</h5><p>Forecast ranges for different hours ahead, as an input to decisions on how much margin to hold.</p></div></div><p class="act"><button data-open="upec2025" aria-haspopup="dialog">Summary: forecasting</button></p></article>
+<article class="fit"><h4>One view across both networks</h4><div class="cols"><div><h5>The plan</h5><p>EirGrid and ESB Networks are designing a joint operating model and shared data exchange, so that flexibility can serve both networks.</p></div><div><h5>What I have done</h5><p>I have worked with demand response in commercial buildings and with batteries, solar and electric vehicles in homes.</p></div><div><h5>What I could deliver</h5><p>Studies that follow one flexibility action through both networks: what it gives the system, and what it does to the local feeder.</p></div></div><p class="act"><button data-open="battery" aria-haspopup="dialog">Summary: feeder study</button></p></article>
+    </div>
+    <p><strong>How I work.</strong> I start with the simplest method and only add complexity when it earns its place. I fix the test before I look at the result, and I hand over documented Python code that others can run.</p>
+    <p class="cap">My own reading of public documents: <a href="https://www.eirgrid.ie/shaping-our-electricity-future/system-operations">EirGrid Operational Policy Roadmap 2025–2035</a>, <a href="https://esbnetworksprdsastd01.blob.core.windows.net/media/docs/default-source/publications/flexibility-multi-year-plan-2025-2029_web-accessible.pdf?sfvrsn=20b9870d_3">ESB Networks Flexibility Multi Year Plan 2025–2029</a> and the <a href="https://cruie-live-96ca64acab2247eca8a850a7e54b-5b34f62.divio-media.com/documents/CRU202647a_TSO-DSO_Joint_Incentive_2026_Plan.pdf">joint TSO/DSO plan for 2026</a>. I am not affiliated with either company.</p>
+  </div>
+</div></section>
+
+<section class="s" id="skills"><div class="wrap">
+  <div class="side"><h2>Skills</h2></div>
+  <div class="body">
+    <table class="data" style="margin-top:0">
+      <tr><th scope="row">Power systems</th><td>Demand response, demand-side flexibility, battery storage, renewable integration, distribution networks, power system analysis</td></tr>
+      <tr><th scope="row">Data and methods</th><td>Time series analysis, forecasting, uncertainty estimation, deep learning, statistical testing, nonlinear dynamics</td></tr>
+      <tr><th scope="row">Programming</th><td>Python (pandas, NumPy, SciPy, scikit-learn, TensorFlow/Keras), MATLAB, Git, LaTeX</td></tr>
+      <tr><th scope="row">Engineering tools</th><td>DIgSILENT PowerFactory, PSCAD, PowerWorld, Simulink, HOMER, industrial PLC programming</td></tr>
+      <tr><th scope="row">Languages</th><td>Persian (native), English (professional), basic Kurdish, Turkish and Luri</td></tr>
+    </table>
+  </div>
+</div></section>
 
 <section class="s" id="research"><div class="wrap">
   <div class="side"><h2>Research</h2><p>Thesis: On-demand grid energy services from buildings aggregated at the neighbourhood and energy community level.</p></div>
@@ -422,19 +471,6 @@ footer{background:#000;color:#fff;padding-block:1.1rem;font-size:.95rem}
     <article class="job"><div class="when">About 2013 – 2015</div><div><h3>Lecturer and exam designer</h3><p class="where">Parseh Educational Institute, Iran</p><p>Exam preparation courses in Engineering Electromagnetics. Also wrote electromagnetics questions for Iran’s national PhD entrance exam.</p></div></article>
     <article class="job"><div class="when">During the MSc</div><div><h3>Teaching Assistant</h3><p class="where">Shahid Beheshti University, one semester</p><p>Engineering Electromagnetics.</p></div></article>
     <article class="job"><div class="when">During the BSc</div><div><h3>Teaching Assistant</h3><p class="where">Bu-Ali Sina University, seven semesters</p><p>Engineering Electromagnetics, Linear Control and Engineering Mathematics.</p></div></article>
-  </div>
-</div></section>
-
-<section class="s" id="skills"><div class="wrap">
-  <div class="side"><h2>Skills</h2></div>
-  <div class="body">
-    <table class="data" style="margin-top:0">
-      <tr><th scope="row">Power systems</th><td>Demand response, demand-side flexibility, battery storage, renewable integration, distribution networks, power system analysis</td></tr>
-      <tr><th scope="row">Data and methods</th><td>Time series analysis, forecasting, uncertainty estimation, deep learning, statistical testing, nonlinear dynamics</td></tr>
-      <tr><th scope="row">Programming</th><td>Python (pandas, NumPy, SciPy, scikit-learn, TensorFlow/Keras), MATLAB, Git, LaTeX</td></tr>
-      <tr><th scope="row">Engineering tools</th><td>DIgSILENT PowerFactory, PSCAD, PowerWorld, Simulink, HOMER, industrial PLC programming</td></tr>
-      <tr><th scope="row">Languages</th><td>Persian (native), English (professional), basic Kurdish, Turkish and Luri</td></tr>
-    </table>
   </div>
 </div></section>
 
